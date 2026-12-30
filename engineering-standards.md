@@ -11,7 +11,7 @@ Examples of external service boundaries include:
 - Object storage
 - Message brokers
 
-Subtensor and miners are external too, but Nexus and Pylon already own those boundaries; see
+Subtensor and miners are external too; in the validator, Nexus and Pylon already own those boundaries; see
 [Nexus And Pylon Boundaries](#nexus-and-pylon-boundaries).
 
 ## External Service Boundaries
@@ -40,7 +40,7 @@ Subtensor and miners are external too, but Nexus and Pylon already own those bou
 
 ### Required
 
-- Talk to subtensor only through Pylon, using the Nexus actors and clients that wrap it.
+- In the validator, talk to subtensor only through Pylon, using the Nexus actors and clients that wrap it.
 - Talk to miners through the communicators Nexus ships (`nexus.v1`); write a custom communicator only when none fits.
 - When a Nexus Task's target is an external service, implement it as a communicator. The communicator gets its
   contact from a contact factory and holds no transport code of its own.
@@ -81,7 +81,7 @@ Subtensor and miners are external too, but Nexus and Pylon already own those bou
   directly.
 - Do not make mocks immutable snapshots if the production behavior depends on changing external state.
 - Do not hide call history from tests.
-- Do not use ad hoc fakes that bypass the package's abstract contact interface when a production mock contact exists or
+- Do not use ad hoc fakes that bypass the package's abstract contact interface when a mock contact exists or
   should exist.
 
 ## Contact Factory rules
@@ -278,7 +278,7 @@ examples.
 Before merging, check all of the following:
 
 - External service communication is isolated behind the correct contact boundary.
-- Subtensor and miner communication goes through Pylon and Nexus communicators, not through custom contacts.
+- Validator subtensor and miner communication goes through Pylon and Nexus communicators, not through custom contacts.
 - Contacts are thin and transport-focused.
 - Policy and caching live above contacts.
 - Singleton factory functions are the patch point in tests.

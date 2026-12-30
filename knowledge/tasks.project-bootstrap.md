@@ -37,6 +37,7 @@
 - `validator/README.md` reviewed: it is a good operator-facing base rendered from Copier params; extend
   with subnet-specific operator info if needed (hardware requirements, extra env vars, post-install
   steps), but do not duplicate the subnet description there — that belongs in root `README.md`
+- example stories in `USER_STORIES.md` replaced with the subnet's real ones
 - QA gates pass
 
 **after done:** start setting up localnet
