@@ -48,6 +48,45 @@ knowledge/tasks.project-bootstrap.md file. It contains workflows for:
 If your task involves any of these, or the task is not clear, but it appears we are not done with the adapting
 yet, adhere strictly to the workflow described in that file and get that done first.
 
+Part of adapting is replacing the example stories in USER_STORIES.md with the subnet's real ones.
+
+## User Stories
+
+[USER_STORIES.md](USER_STORIES.md) describes what the subnet's users can do: miners, validator operators, the
+subnet owner, and consumers of what the subnet produces, if it has any. [README.md](README.md) describes what the
+project is and how to set it up, run, deploy and develop it. `subnet_design.md` holds the incentive mechanism. Each
+fact lives in one file: README.md may list features in a few lines and link to USER_STORIES.md, but never restates
+them. Setup, configuration, deployment, operational runbooks, CLI/API reference and scoring formulas never go into
+USER_STORIES.md. Anything a person notices, such as rewards, weights set on chain or an alert, belongs in the story of
+whoever notices it; what nobody notices, such as internal actors and retries, goes into README.md or docs, or stays in
+the code.
+
+A story is "As a <role>, I can <outcome>, so that <benefit>", followed by at most about five acceptance criteria in
+user terms. Leave out endpoints, synapse, field and class names, storage, protocols, retry counts, timeouts, metrics and
+other implementation detail; the code and tests hold that. A story fits on one screen.
+
+Add or change a story only for a big or important change:
+
+- a new user-facing capability or workflow
+- a significant new piece of functionality, such as a new task type, integration or role
+- a change to, or removal of, what an existing story promises
+
+Bug fixes, refactors, internal or infrastructure work, performance, styling or wording tweaks, small options and edge
+cases inside an existing story do not touch USER_STORIES.md. When unsure, leave the file alone and name the candidate
+story in the PR description so a human can decide.
+
+Before implementing features or changing behavior, read [USER_STORIES.md](USER_STORIES.md) and compare it with:
+
+- the current code paths you are about to touch
+- the new requirements from the user or issue
+- any tests that describe the same behavior
+
+If the code, requirements, and user stories disagree, resolve the behavior deliberately instead of preserving stale
+documentation. When a change breaks what a story promises, update that story in the same change.
+
+If USER_STORIES.md doesn't exist, is empty or holds only the template's examples once the subnet is past adapting,
+inform your handler that they need to add user stories to ensure documentation aligns with code.
+
 # Knowledge base
 
 ## Preparing for tasks
@@ -174,6 +213,13 @@ Conventions, tooling, best practices, QA gates, comments, documentation, and mor
 Read when working with any kind of code, be it validator, localnet, or any other code in this repository. Skip
 for higher level tasks that do not touch the code.
 
+## Engineering standards
+
+Location: [engineering-standards.md](engineering-standards.md)
+
+Rules for external service boundaries, mocks, factories and tests. Follow them in `validator/` and `miner/`. Each task
+should be explicitly checked for correctness in adherence to the engineering standards.
+
 # General hints
 
 - use `uv` instead of `python` for managing dependencies, running scripts, entrypoints, ad-hoc code
@@ -186,6 +232,20 @@ for higher level tasks that do not touch the code.
 Keep README.md, AGENTS.md, tests, docstrings, and code up to date and in sync. If one changes, update the
 others. Whenever updated, all information, claims, guides, commands, etc. in these files must be verified and
 tested. Take great care to avoid drift between these files.
+
+- Keep documentation claims tied to code that exists in the current tree.
+- Documentation describes what exists now, not its history. When you remove, retire or replace something, delete
+  what the docs say about it; do not add notes that it was retired, removed, renamed or replaced. The commit and the
+  pull request record the change.
+- Before marking a task as done, make sure the QA gates in knowledge/guidelines.coding-and-qa.md pass.
+
+# Local instructions
+
+After reading this file, read `AGENTS.local.md` if it exists.
+
+`AGENTS.local.md` may contain checkout-specific commands, environment details, and personal workflow preferences. It
+must not weaken or contradict the repository-wide requirements in this file and in case of a conflict, always default
+to the repository-wide rules and engineering standards.
 
 
 ---
