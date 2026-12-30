@@ -24,6 +24,10 @@ uv run pytest -q --tb=line -r f
 
 Never loosen any basedpyright rules – globally or locally.
 
+## Engineering standards
+
+Service boundaries, mocks, factories and tests follow [engineering-standards.md](../engineering-standards.md).
+
 ## Code style
 
 - All imports at top of file. No inline imports
