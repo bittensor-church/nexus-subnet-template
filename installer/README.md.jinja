@@ -96,6 +96,10 @@ running, for example after a failed start, are started again.
 It also adds settings introduced after the installation was created (`VALIDATOR_PYLON_IDENTITY_TOKEN`,
 `BITTENSOR_ARCHIVE_NETWORK`) to `.env`.
 
+Because every run starts what is not running, a service stopped by hand (`docker compose stop validator`) comes back
+within 15 minutes. To keep the stack down, first remove the cron line marked `# {{ cron_tag }}`
+(`crontab -e`), then run `docker compose down`.
+
 ## Manual Update
 
 ```bash
