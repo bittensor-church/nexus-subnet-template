@@ -76,8 +76,9 @@ different consumers, different roles:
   Used by procedure 1.
 - `deploy-config-<env>` — the source of truth for what the **operator** pulls.
   Their cron-driven `update_compose.sh` reads `envs/deployed/docker-compose.yml`
-  from this branch and restarts the stack if it changed. The first-time
-  `installer/install.sh` is also fetched from here. Used by procedures 2 and 3.
+  from this branch and runs `docker compose up -d`, which recreates changed
+  services and starts stopped ones. The first-time `installer/install.sh` is
+  also fetched from here. Used by procedures 2 and 3.
 
 ## Procedure 1 — Build a new validator image
 

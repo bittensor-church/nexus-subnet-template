@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Pulls envs/deployed/docker-compose.yml and the Alloy traces config from one
-# revision of the deploy-config-${ENV_NAME} branch and restarts the {{ subnet_name }}
-# validator stack if anything changed.
+# revision of the deploy-config-${ENV_NAME} branch, then brings the {{ subnet_name }}
+# validator stack up: services whose configuration changed are recreated, stopped
+# ones are started.
 
 set -euo pipefail
 
@@ -101,19 +102,23 @@ fetch_file "envs/deployed/alloy/config.alloy" "${ALLOY_TEMP}"
 apply_file "${COMPOSE_TEMP}" "${WORKING_DIRECTORY}/docker-compose.yml"
 apply_file "${ALLOY_TEMP}" "${WORKING_DIRECTORY}/alloy/config.alloy"
 
+# Always bring the stack up, not only after a change: a start that failed earlier (e.g. a denied image pull)
+# left the files already replaced, and nothing would retry it. Services already up to date are left alone.
 if [ "${UPDATED}" = true ]; then
     echo "Updating services..."
-
-    if command -v docker &> /dev/null && docker compose version &> /dev/null; then
-        docker compose up -d --remove-orphans
-    elif command -v docker-compose &> /dev/null; then
-        docker-compose up -d --remove-orphans
-    else
-        echo "Error: Neither docker compose nor docker-compose is available."
-        exit 1
-    fi
-
-    echo "Services updated successfully."
+else
+    echo "Making sure services are running..."
 fi
+
+if command -v docker &> /dev/null && docker compose version &> /dev/null; then
+    docker compose up -d --remove-orphans
+elif command -v docker-compose &> /dev/null; then
+    docker-compose up -d --remove-orphans
+else
+    echo "Error: Neither docker compose nor docker-compose is available."
+    exit 1
+fi
+
+echo "Services are up."
 
 echo "Update process completed."

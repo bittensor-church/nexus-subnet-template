@@ -90,7 +90,9 @@ curl -s https://raw.githubusercontent.com/{{ github_org }}/{{ github_repo }}/ref
 ## Updates
 
 The validator updates itself automatically every 15 minutes via the cron job installed by the installer script.
-Each run resolves `deploy-config-<ENV_NAME>` to one commit through the GitHub API and fetches every file from it.
+Each run resolves `deploy-config-<ENV_NAME>` to one commit through the GitHub API and fetches every file from it,
+then runs `docker compose up -d`: services whose configuration changed are recreated, and services that are not
+running, for example after a failed start, are started again.
 It also adds settings introduced after the installation was created (`VALIDATOR_PYLON_IDENTITY_TOKEN`,
 `BITTENSOR_ARCHIVE_NETWORK`) to `.env`.
 
